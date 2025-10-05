@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Генерация штрихкодов → SVG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Генерация штрихкодов → SVG</h1>
+      <p class="sub">Поддерживаются ITF, ITF-14, EAN-13 — без сервера, прямо в браузере.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="code">Код</label>
+          <textarea id="code" placeholder="Например: 12345678 (ITF), 01412345678903 (ITF-14), 590123412345 (EAN-13)"></textarea>
+          <div id="status"></div>
+          <small class="hint">ITF: чётное число цифр. ITF-14: 14 цифр. EAN-13: 12 или 13 цифр.</small>
+        </div>
+
+        <div class="field">
+          <label for="format">Формат</label>
+          <select id="format">
+            <option value="interleaved2of5">ITF (Interleaved 2 of 5)</option>
+            <option value="itf14">ITF-14</option>
+            <option value="ean13">EAN-13</option>
+          </select>
+
+          <div class="row">
+            <div class="field sm">
+              <label for="scale">Толщина штриха</label>
+              <input id="scale" type="range" min="1" max="6" value="2" />
+              <div class="range-value"><span id="scaleVal">2</span> px</div>
+            </div>
+            <div class="field sm">
+              <label for="height">Высота</label>
+              <input id="height" type="range" min="40" max="160" value="90" />
+              <div class="range-value"><span id="heightVal">90</span> px</div>
+            </div>
+          </div>
+
+          <label class="checkbox"><input id="includetext" type="checkbox" checked> Печатать цифры</label>
+          <label class="checkbox"><input id="padOdd" type="checkbox" checked> ITF: при нечётной длине добавлять 0</label>
+          <label class="checkbox"><input id="transparentBg" type="checkbox"> Прозрачный фон</label>
+
+          <div class="actions">
+            <button id="btnPreview" class="btn primary">Показать</button>
+            <button id="btnDownload" class="btn">Скачать SVG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card preview">
+      <div class="preview-head">
+        <span>Предпросмотр</span>
+        <div id="metaInfo" class="meta">—</div>
+      </div>
+      <div class="preview-frame">
+        <svg id="svgout" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"></svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ JsBarcode через CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <!-- Твой JS -->
+  <script src="./assets/app.js"></script>
+</body>
+</html>
